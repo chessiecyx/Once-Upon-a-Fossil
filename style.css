@@ -178,3 +178,6 @@ body[data-state="deviceDig"] #device-guide { opacity: .46 }
 @media (prefers-reduced-motion: reduce) {
   #future-device { transition-duration: 160ms }
 }
+
+.opening-loading { color: #f8edda; font-size: clamp(1rem, 2.5vw, 1.45rem); }
+body[data-state] .opening-loading { display: none; }
