@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 — Fossil Excavation</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modern.css?v=no-opening-shortcuts">
+<link rel="stylesheet" href="notebook.css?v=notebook-detail-3">
+<link rel="stylesheet" href="collection.css">
+<body class="opening">
+<main id="game" aria-label="Fossil excavation">
+  <div id="travel-world">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="future-device">
+      <img src="assets/chapter2/map/hand%20with%20ball.png" alt="">
+      <button id="return-ball" type="button" aria-label="Touch to return" hidden></button>
+      <span id="return-hint" aria-hidden="true" hidden>Touch to return</span>
+    </div>
+  </div>
+  <div id="fossil-scale" aria-label="Approximate scale, 0 to 2 metres" aria-hidden="true">
+    <small>Approx. scale</small>
+    <div class="scale-rule"></div>
+    <div class="scale-labels"><span>0</span><span>1 m</span><span>2 m</span></div>
+  </div>
+  <div id="focus" aria-hidden="true"><div id="shade"></div><canvas id="detail"></canvas></div>
+  <div id="court-peer-focus" aria-hidden="true"><div></div><canvas></canvas></div>
+  <button id="dig" aria-label="Press and hold to dig" hidden>
+    <span class="hint dig-hint"><span class="hold-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 16V6a2 2 0 0 1 4 0v8-3a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v5c0 5-3 8-7 8h-3c-3 0-5-2-7-4l-4-5a2 2 0 0 1 3-2l2 2"/>
+      </svg>
+    </span>Press and hold to dig</span>
+  </button>
+  <div id="meter" class="concealed">
+    <div class="meter-label"><span>Excavation Progress</span><output id="percent">0%</output></div>
+    <div id="track" role="progressbar" aria-label="Excavation Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+  </div>
+  <div id="device-guide" aria-hidden="true"></div>
+  <button id="pickup" aria-label="Click to pick it up" hidden><span class="hint">Click to pick it up</span></button>
+  <button id="dialogue" class="panel" hidden>
+    <span class="portrait"><img alt=""></span>
+    <span class="speech"><strong id="speaker"></strong><span id="line"></span></span>
+    <span class="next" aria-hidden="true">▸</span>
+  </button>
+  <form id="quiz" aria-labelledby="quiz-title question" hidden>
+    <header class="quiz-heading">
+      <h1 id="quiz-title">Take a Guess!</h1>
+      <p id="question"></p>
+      
+    </header>
+    <div class="quiz-controls">
+      <p id="hypothesis-multiple-hint" class="multiple-hint" hidden><strong>Multiple answers</strong> <span>Select all that apply.</span></p>
+      <fieldset aria-labelledby="question" id="options"></fieldset>
+      <button id="confirm" disabled>Confirm Hypothesis</button>
+    </div>
+  </form>
+  <form id="journey-quiz" class="journey-screen" aria-labelledby="journey-title journey-question" hidden>
+    <div class="journey-layout">
+      <header><h1 id="journey-title">What Have You Learned?</h1><p>After a day in the Jurassic, let's see how much you remember.</p></header>
+      <div class="journey-question-copy"><p id="journey-progress" class="journey-kicker"></p><h2 id="journey-question" tabindex="-1"></h2></div>
+      <div class="journey-option-group">
+        <p id="journey-multiple-hint" class="multiple-hint" hidden><strong>Multiple answers</strong> <span>Select all that apply.</span></p>
+        <fieldset id="journey-options" aria-labelledby="journey-question"></fieldset>
+      </div>
+      <section id="journey-feedback" hidden>
+        <h3 id="journey-verdict" tabindex="-1"></h3>
+        <p id="journey-explanation"></p>
+        <dl id="journey-comparison" hidden>
+          <div><dt>Your original hypothesis</dt><dd id="journey-original"></dd></div>
+          <div><dt>Your answer now</dt><dd id="journey-current"></dd></div>
+        </dl>
+      </section>
+      <div class="journey-actions">
+        <button id="journey-check" type="submit" disabled>Check Answer</button>
+        <button id="journey-next" type="button" hidden>Next Question</button>
+      </div>
+    </div>
+  </form>
+  <section id="journey-results" class="journey-screen" aria-labelledby="journey-results-title" hidden>
+    <div class="journey-results-inner">
+      <header><h1 id="journey-results-title" tabindex="-1">Your Jurassic Journey</h1><p>You've returned with more than just fossils.</p></header>
+      <p class="journey-score"><strong id="journey-score"></strong></p>
+      <table><thead><tr><th scope="col">Hypothesis</th><th scope="col">Before Your Journey</th><th scope="col">After Your Journey</th></tr></thead><tbody id="journey-results-comparison"></tbody></table>
+      <p class="journey-echo">Some things can't be learned from bones alone.</p>
+      <button id="explore-stegosaurus" type="button">Explore Stegosaurus</button>
+    </div>
+  </section>
+  <div id="announcement" role="status" class="sr"></div>
+  <button id="intro" aria-label="Advance opening narration"><span id="passage" hidden class="narration" aria-live="polite"></span></button>
+  <div id="travel-dim" aria-hidden="true"></div>
+  <div id="travel-line" class="narration" role="status"></div>
+  <div id="eyelids" aria-hidden="true" hidden><i></i><i></i></div>
+  <div id="white" aria-hidden="true"></div>
+</main>
+<main id="archive-page" hidden></main>
+<main id="future-guide" aria-labelledby="guide-heading" hidden>
+  <div class="collection-page">
+    <button id="back-to-stegosaurus" class="collection-back" type="button">← Back to Field Notes</button>
+    <header class="collection-heading">
+      <h1 id="guide-heading" tabindex="-1">Dinosaur Collection</h1>
+      <p>Every dinosaur has a story to tell.</p>
+    </header>
+    <ul id="collection-cards" class="collection-grid"></ul>
+  </div>
+  <dialog id="collection-preview" aria-labelledby="collection-preview-name" aria-describedby="collection-preview-message">
+    <img width="4" height="3" alt="">
+    <div class="collection-preview-copy">
+      <h2 id="collection-preview-name"></h2>
+      <p id="collection-preview-message"><strong>To Be Continued</strong><br>More discoveries are on the way!</p>
+      <form method="dialog"><button type="submit" autofocus>Back to Collection</button></form>
+    </div>
+  </dialog>
+</main>
+<div id="rotate" role="status">Rotate your device or make your browser window wider.</div>
+<script src="story.js?v=plates-multiselect"></script>
+<script src="config.js"></script>
+<script src="assets/chapter2/clips.js"></script>
+<script src="chapter2-story.js"></script>
+<script src="chapter2.js?v=plates-multiselect"></script>
+<script src="assets/fossil-alpha.js"></script>
+<script src="archive-data.js?v=collection-1"></script>
+<script src="modern.js?v=plates-multiselect"></script>
+<script src="game.js?v=no-opening-shortcuts"></script>
+</body>
+</html>

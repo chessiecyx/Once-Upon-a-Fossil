@@ -1,0 +1,48 @@
+#future-guide {
+  min-height: 100dvh;
+  color: #2c3028;
+  background: radial-gradient(circle, #7467493d .65px, transparent .8px) 1px 2px / 19px 19px, #f8f0df;
+  font: 1rem/1.5 "Averia Serif Libre", Georgia, serif;
+}
+#future-guide button { font-family: inherit; }
+.collection-page { width: min(92%, 1320px); margin: auto; padding: 28px 0 64px; }
+.collection-back { color: #783e29; background: transparent; padding: 7px 4px; border: 0; }
+.collection-back:hover { background: #efe0bf; }
+.collection-heading { margin: 28px 0 36px; }
+.collection-heading h1 { margin: 0; font-size: clamp(2.45rem, 6vw, 5rem); line-height: 1.05; }
+.collection-heading p { color: #73533c; font-size: clamp(1.1rem, 2vw, 1.45rem); margin: .5em 0 0; }
+.collection-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
+.collection-card {
+  display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left;
+  border: 1px solid #d2ba96; border-radius: 7px; padding: 8px;
+  color: inherit; background: #fff9e9; box-shadow: 0 3px 9px #51361d1c;
+  transition: transform 230ms ease, box-shadow 230ms ease;
+}
+.collection-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px #51361d30; }
+.collection-card:focus-visible, #future-guide button:focus-visible { outline: 2px solid #89563a; outline-offset: 3px; }
+.collection-card img, #collection-preview img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.collection-card-copy { display: grid; gap: 7px; padding: 12px 8px 9px; }
+.collection-card-copy strong { font-size: clamp(1.15rem, 1.7vw, 1.48rem); line-height: 1.16; overflow-wrap: anywhere; }
+.collection-card-copy mark {
+  justify-self: start; background: linear-gradient(178deg, transparent 56%, #e5d7aa 58% 91%, transparent 93%);
+  color: #6d442c; font-size: .88em; margin-top: 4px;
+}
+#collection-preview {
+  width: min(90vw, 450px, 68dvh); min-width: min(85vw, 280px); max-height: 90dvh; padding: 9px;
+  background: #fff7e6; color: #2c3028; border: 1px solid #c7ad84; border-radius: 7px;
+  box-shadow: 0 14px 40px #35261950;
+}
+#collection-preview::backdrop { background: #34241992; }
+.collection-preview-copy { padding: 10px 9px 13px; text-align: center; }
+.collection-preview-copy h2 { margin: 0; font-size: 1.65rem; line-height: 1.15; }
+.collection-preview-copy p { margin: 8px 0 14px; }
+.collection-preview-copy button { background: #e9d3a5; border: 1px solid #a1815a; color: inherit; padding: 8px 14px; }
+.collection-preview-copy button:hover { background: #e4c58e; }
+html:has(#collection-preview[open]) { overflow: hidden; }
+@media (max-width: 1100px) { .collection-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 800px) { .collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; } }
+@media (max-width: 480px) { .collection-grid { grid-template-columns: minmax(0,1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .collection-card { transition: none; }
+  .collection-card:hover { transform: none; }
+}

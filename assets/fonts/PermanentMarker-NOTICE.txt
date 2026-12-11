@@ -1,0 +1,6 @@
+Permanent Marker Regular
+Copyright (c) 2010 by Font Diner, Inc. All rights reserved.
+Permanent Marker is a trademark of Font Diner, Inc.
+
+Distributed under the Apache License, Version 2.0.
+Upstream: https://github.com/google/fonts/tree/main/apache/permanentmarker
