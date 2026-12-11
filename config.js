@@ -13,11 +13,11 @@ const config = {
   },
   exposure: { x: 205, y: 422, radius: 39 },
   opening: {
-    fadeMs: 900, gapMs: 420, revealMs: 1200,
+    fadeMs: 900, holdMs: 7600, revealMs: 1200,
     passages: [
-      ['You are a paleontologist.', 3800],
-      ['Today, you and your colleague are exploring a potential fossil site.', 4200],
-      ['Something catches your attention — a few white bones partially buried in the soil.', 4500]
+      'You are a paleontologist.',
+      'Today, you and your colleague are exploring a potential fossil site.',
+      'Something catches your attention — a few white bones partially buried in the soil.'
     ]
   },
   ui: { dialogueMs: 460, hintMs: 650, quizMs: 600, pressMs: 2300 },

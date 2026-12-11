@@ -46,7 +46,7 @@ for (const event of ['contextmenu', 'dragstart', 'selectstart']) {
 
 const intro = get('intro');
 const passage = get('passage');
-let passageIndex = 0, passageTimer, passageFade, passageLeaving = false;
+let passageTimer, passageFade, passageLeaving = false;
 const duration = ms => reduced.matches ? 0 : ms;
 const ease = fraction => fraction * fraction * (3 - 2 * fraction);
 
@@ -67,12 +67,15 @@ function fadePassage(from, to) {
 }
 
 function showPassage() {
-  const [text, length] = config.opening.passages[passageIndex];
-  passage.textContent = text;
+  passage.replaceChildren(...config.opening.passages.map(text => {
+    const line = document.createElement('span');
+    line.textContent = text;
+    return line;
+  }));
   passage.hidden = false;
   passageLeaving = false;
   fadePassage(0, 1);
-  passageTimer = setTimeout(advanceOpening, length - duration(config.opening.fadeMs));
+  passageTimer = setTimeout(advanceOpening, config.opening.holdMs + duration(config.opening.fadeMs));
 }
 
 async function advanceOpening() {
@@ -83,16 +86,6 @@ async function advanceOpening() {
   passage.hidden = true;
   passage.textContent = '';
 
-  if (++passageIndex < config.opening.passages.length) {
-    if (reduced.matches) showPassage();
-    else {
-      // Let the empty black frame paint before starting the inter-passage pause.
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        setTimeout(showPassage, config.opening.gapMs);
-      }));
-    }
-    return;
-  }
   change('revealing');
   intro.classList.add('revealing');
   document.body.classList.remove('opening');
